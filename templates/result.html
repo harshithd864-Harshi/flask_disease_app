@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>Search Results for "{{ query }}"</h1>
+
+{% if results %}
+    {% for disease, data in results.items() %}
+        <div class="card">
+            <h2>{{ disease.capitalize() }}</h2>
+            <p><b>Description:</b> {{ data.description }}</p>
+            <p><b>Symptoms:</b> {{ data.symptoms }}</p>
+            <p><b>Treatment:</b> {{ data.treatment }}</p>
+        </div>
+    {% endfor %}<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>Search Results for "{{ query }}"</h1>
+
+{% if results %}
+    {% for disease, data in results.items() %}
+        <div class="card">
+            <h2>{{ disease.capitalize() }}</h2>
+            <p><b>Description:</b> {{ data.description }}</p>
+            <p><b>Symptoms:</b> {{ data.symptoms }}</p>
+            <p><b>Treatment:</b> {{ data.treatment }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <h2>No results found</h2>
+{% endif %}
+
+<a href="/">Go Back</a>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
+{% else %}
+    <h2>No results found</h2>
+{% endif %}
+
+<a href="/">Go Back</a>
+
+</body>
+</html>
